@@ -1,6 +1,21 @@
 // Omit a resource key to hide that button. Host PDFs locally for direct downloads.
 const publications = [
   {
+    id: 'streamego',
+    title: 'StreamEgo: Streaming Exocentric-to-Egocentric Video Generation',
+    authors: ['Tianyi Xu', 'Boyang Lyu', 'Yunkai Tang', 'Kairan Ding', 'Jiahang Li', 'Weiyu Guo', 'Yandong Guo', 'Shuchen Weng', 'Boxin Shi'],
+    equalContributors: ['Tianyi Xu', 'Boyang Lyu'],
+    venue: 'Proceedings of the International Conference on Learning Representations',
+    conference: 'ICLR', year: 2027,
+    pdfIncludesSupplement: true,
+    links: {
+      pdf: 'assets/pdf/streamego.pdf',
+      arxiv: 'https://arxiv.org/abs/2611.26165',
+      website: 'https://photontec.github.io/StreamEgo/',
+      video: 'assets/video/streamego-demo.mp4'
+    }
+  },
+  {
     id: 'refmover',
     title: 'RefMover: Diffusion-Based Single Image Reflection Removal With Language and Region Guidance',
     authors: ['Zifeng Wang', 'Yuchen Hong', 'Tianyi Xu', 'Haofeng Zhong', 'Shuchen Weng', 'Jinxiu Liang', 'Boxin Shi'],
@@ -72,11 +87,15 @@ const resourceIcons = { pdf: 'pdf', arxiv: 'arxiv', website: 'globe', code: 'cod
 const escapeHtml = value => String(value).replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character]));
 
 document.getElementById('publication-list').innerHTML = publications.map(paper => {
-  const authors = paper.authors.map(author => author === 'Tianyi Xu'
-    ? `<strong>${escapeHtml(author)}</strong>`
-    : authorUrls[author]
-      ? `<a href="${authorUrls[author]}" target="_blank" rel="noopener noreferrer">${escapeHtml(author)}</a>`
-      : escapeHtml(author)).join(', ');
+  const authors = paper.authors.map(author => {
+    const name = author === 'Tianyi Xu'
+      ? `<strong>${escapeHtml(author)}</strong>`
+      : authorUrls[author]
+        ? `<a href="${authorUrls[author]}" target="_blank" rel="noopener noreferrer">${escapeHtml(author)}</a>`
+        : escapeHtml(author);
+    return paper.equalContributors?.includes(author) ? `${name}<sup>*</sup>` : name;
+  }).join(', ');
+  const contribution = paper.equalContributors?.length ? ' <small>(* Equal contribution)</small>' : '';
   const resources = Object.entries(paper.links).map(([type, url]) => {
     const label = resourceLabels[type];
     const contents = `<svg class="icon" aria-hidden="true"><use href="#icon-${resourceIcons[type]}"></use></svg>${label}`;
@@ -88,7 +107,7 @@ document.getElementById('publication-list').innerHTML = publications.map(paper =
       ? `<a class="paper-link" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" aria-label="${label} for ${escapeHtml(paper.title)}">${contents}</a>`
       : `<button class="paper-link" type="button" data-placeholder="${label}" title="${label} link coming soon" aria-label="${label} for ${escapeHtml(paper.title)}: link coming soon">${contents}</button>`;
   }).join('');
-  return `<article class="publication" id="${paper.id}"><h3>${escapeHtml(paper.title)}</h3><p class="authors">${authors}</p><p class="venue">${paper.type === 'journal' ? '' : 'In '}<i>${escapeHtml(paper.venue)}</i> (<strong>${paper.conference} ${paper.year}</strong>).</p>${resources ? `<div class="paper-links">${resources}</div>` : ''}</article>`;
+  return `<article class="publication" id="${paper.id}"><h3>${escapeHtml(paper.title)}</h3><p class="authors">${authors}${contribution}</p><p class="venue">${paper.type === 'journal' ? '' : 'In '}<i>${escapeHtml(paper.venue)}</i> (<strong>${paper.conference} ${paper.year}</strong>).</p>${resources ? `<div class="paper-links">${resources}</div>` : ''}</article>`;
 }).join('');
 
 const themeButton = document.querySelector('.theme-toggle');

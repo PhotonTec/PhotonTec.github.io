@@ -22,9 +22,9 @@ links: {
 
 Only resource keys present in a paper's `links` object produce buttons. Remove a key to hide that button; use an empty object to hide all resource buttons. Listed resources with a `null` URL display “link coming soon”; they do not navigate to fake URLs.
 
-Current resource buttons: RefMover has none; Dual-view Reflection Removal has PDF; AdaptiveAE has PDF, arXiv, Website, and Video; AdaptiveISP and Articulated Object Manipulation each have PDF, arXiv, Website, and Code.
+Current resource buttons: StreamEgo has PDF, arXiv, Website, and Video; RefMover has none; Dual-view Reflection Removal has PDF; AdaptiveAE has PDF, arXiv, Website, and Video; AdaptiveISP and Articulated Object Manipulation each have PDF, arXiv, Website, and Code.
 
-PDFs are hosted in `assets/pdf/` and use the HTML `download` attribute. Dual-view Reflection Removal contains the supplied main paper (21 pages) followed by its supplement (15 pages). AdaptiveAE contains the supplied ICCV main paper (10 pages) followed by its supplement (4 pages). AdaptiveISP uses the public 20-page arXiv PDF, whose appendices start on page 14. Articulated Object Manipulation currently uses the 7-page arXiv main paper; a supplementary PDF was not found on its project website or in its repository.
+PDFs are hosted in `assets/pdf/` and use the HTML `download` attribute. StreamEgo uses the 26-page arXiv PDF with appendices. Dual-view Reflection Removal contains the supplied main paper (21 pages) followed by its supplement (15 pages). AdaptiveAE contains the supplied ICCV main paper (10 pages) followed by its supplement (4 pages). AdaptiveISP uses the public 20-page arXiv PDF, whose appendices start on page 14. Articulated Object Manipulation currently uses the 7-page arXiv main paper; a supplementary PDF was not found on its project website or in its repository.
 
 Set `pdfIncludesSupplement: true` only when the PDF includes supplementary material. AdaptiveAE’s Video button links to the video hosted by the official project website.
 
@@ -48,6 +48,7 @@ Push to `PhotonTec/PhotonTec.github.io` on the `main` branch, then select **GitH
 - ECCV paper authors: https://ci.idm.pku.edu.cn/publication
 - RefMover: https://doi.org/10.1109/TPAMI.2026.3731103 (published online in September 2026).
 - AI² Robotics (智平方): https://ai2robotics.com/en/about/
+- StreamEgo: https://arxiv.org/abs/2611.26165 and https://photontec.github.io/StreamEgo/
 - AdaptiveAE: https://arxiv.org/abs/2508.13503 and https://openimaginglab.github.io/AdaptiveAE/
 - AdaptiveAE video: https://openimaginglab.github.io/AdaptiveAE/static/videos/video.mp4
 - AdaptiveISP: https://arxiv.org/abs/2410.22939, https://openimaginglab.github.io/AdaptiveISP/, and https://github.com/OpenImagingLab/AdaptiveISP
@@ -60,7 +61,7 @@ Interface icons: Feather (MIT), Simple Icons (CC0), and the Academicons 1.9.1 Go
 
 ## Search discovery and indexing
 
-`robots.txt` permits crawling and points to `sitemap.xml`. The sitemap lists the canonical homepage; section fragments such as `#about-me` are not separate pages. Add any future standalone public pages to the sitemap. The homepage includes Person JSON-LD using the same name, affiliation, and profile links as the visible biography; keep these in sync when editing.
+`robots.txt` permits crawling and points to `sitemap.xml`. The sitemap lists the canonical homepage and the StreamEgo project page; section fragments such as `#about-me` are not separate pages. Add any future standalone public pages to the sitemap. The homepage includes Person JSON-LD using the same name, affiliation, and profile links as the visible biography; keep these in sync when editing.
 
 To request indexing:
 
